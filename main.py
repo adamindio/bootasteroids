@@ -5,6 +5,8 @@ def main():
 	print("Starting Asteroids with pygame version: VERSION")
 	print("Screen width: 1280 Screen height: 720")
 	pygame.init()
+	my_timer = pygame.time.Clock()
+	dt = 0
 	screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 	while True:
 		log_state()
@@ -13,5 +15,6 @@ def main():
 				return
 		screen.fill("black")
 		pygame.display.flip()
+		dt = my_timer.tick(60) / 1000
 if __name__ == "__main__":
     main()
